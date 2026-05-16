@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard RT/RW — Portal Desa Digital</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="./tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght=400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body class="bg-base font-sans text-t1 flex min-h-screen">
+
+  <aside class="sidebar-fixed w-64 border-r border-border bg-surface flex flex-col justify-between sticky top-0 h-screen">
+    <div>
+      <div class="flex items-center gap-2 px-4 py-4 border-b border-border">
+        <div class="w-7 h-7 rounded-lg bg-brand flex items-center justify-center flex-shrink-0">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><rect x="2" y="8" width="5" height="6" rx="1" fill="white"/><rect x="9" y="5" width="5" height="9" rx="1" fill="white" opacity=".7"/><path d="M1 8L8 3L15 8" stroke="white" stroke-width="1.3" stroke-linecap="round"/></svg>
+        </div>
+        <div class="text-[13px] font-semibold text-t1 leading-tight">Portal Desa<br>Digital</div>
+      </div>
+      
+      <nav class="py-3 flex-1">
+        <div class="text-[10px] font-semibold text-t3 px-4 mb-1 tracking-widest">PANEL RT/RW</div>
+        <a class="sb-item active" onclick="go('dashboard-rt')"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.2"/><rect x="9" y="2" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.2"/><rect x="2" y="9" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.2"/><rect x="9" y="9" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.2"/></svg>Beranda RT</a>
+        <a class="sb-item" onclick="go('validasi-surat')"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><rect x="3" y="2" width="10" height="12" rx="1.5" stroke="currentColor" stroke-width="1.2"/><path d="M6 8.5l1.5 1.5L11 6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>Persetujuan Surat</a>
+        <a class="sb-item" onclick="go('pantau-tamu')"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="6" r="3" stroke="currentColor" stroke-width="1.2"/><path d="M3 13c0-2.76 2.24-5 5-5s5 2.24 5 5" stroke="currentColor" stroke-width="1.2"/></svg>Data Tamu</a>
+        <a class="sb-item" onclick="go('aduan-warga')"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.2"/><circle cx="8" cy="11.5" r=".7" fill="currentColor"/></svg>Laporan Lingkungan</a>
+        
+        <div class="mx-4 my-3 border-t border-border"></div>
+        <div class="text-[10px] font-semibold text-t3 px-4 mb-1 tracking-widest">INFORMASI</div>
+        <a class="sb-item" onclick="go('warga-data')"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M4 14V3h8v11" stroke="currentColor" stroke-width="1.2"/></svg>Data Warga RT</a>
+      </nav>
+    </div>
+
+    <div class="px-4 py-4 border-t border-border">
+      <div class="flex items-center gap-2">
+        <div class="w-8 h-8 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center text-[11px] font-semibold flex-shrink-0">AM</div>
+        <div>
+          <div class="text-[13px] font-semibold text-t1">Agus Mulyadi</div>
+          <div class="text-[11px] text-t3">Ketua RT 001 / RW 002</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="flex-1 flex flex-col min-h-screen">
+    <header class="h-[52px] bg-surface border-b border-border flex items-center justify-between px-6 sticky top-0 z-10">
+      <h1 class="text-[15px] font-semibold text-t1">Panel Ketua RT 001</h1>
+      <button class="w-8 h-8 rounded-md border border-border flex items-center justify-center text-t2" aria-label="Notifikasi">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M8 2a5 5 0 00-5 5v2l-1 2h12l-1-2V7a5 5 0 00-5-5z" stroke="currentColor" stroke-width="1.2"/></svg>
+      </button>
+    </header>
+
+    <main class="p-6 flex flex-col gap-4 flex-1">
+      <p class="text-[14px] text-t2">Halo Pak RT, berikut adalah ringkasan wilayah Anda hari ini.</p>
+      
+      <div class="grid grid-cols-3 gap-3">
+        <div class="bg-surface border border-border rounded-xl p-4"><div class="text-[11px] text-t2 mb-1">Perlu Persetujuan Surat</div><div class="text-[22px] font-semibold text-red-500">4</div><div class="text-[11px] text-t3 mt-1">Segera tindak lanjuti</div></div>
+        <div class="bg-surface border border-border rounded-xl p-4"><div class="text-[11px] text-t2 mb-1">Tamu Menginap Aktif</div><div class="text-[22px] font-semibold text-t1">2</div><div class="text-[11px] text-t3 mt-1">Terdata di lingkungan</div></div>
+        <div class="bg-surface border border-border rounded-xl p-4"><div class="text-[11px] text-t2 mb-1">Total Warga RT 001</div><div class="text-[22px] font-semibold text-brand">142</div><div class="text-[11px] text-t3 mt-1">Jiwa terdaftar resmi</div></div>
+      </div>
+
+      <section class="bg-surface border border-border rounded-xl p-4">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-[13px] font-semibold text-t1">Antrean Persetujuan Surat Warga</h2>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-[12px]">
+            <thead>
+              <tr class="border-b border-border text-t3 font-semibold">
+                <th class="py-2">Nama Warga</th>
+                <th class="py-2">Jenis Surat</th>
+                <th class="py-2">Tanggal Pengajuan</th>
+                <th class="py-2 text-right">Aksi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-b border-border">
+                <td class="py-3 font-medium text-t1">Budi Santoso</td>
+                <td class="py-3 text-t2">Pengantar KTP Baru</td>
+                <td class="py-3 text-t3">Hari ini, 09:12</td>
+                <td class="py-3 text-right flex justify-end gap-2">
+                  <button class="px-2.5 py-1 bg-red-50 text-red-600 rounded-md font-medium hover:bg-red-100">Tolak</button>
+                  <button class="px-2.5 py-1 bg-brand text-white rounded-md font-medium hover:bg-brand-dark">Setujui</button>
+                </td>
+              </tr>
+              <tr>
+                <td class="py-3 font-medium text-t1">Siti Aminah</td>
+                <td class="py-3 text-t2">Surat Keterangan Domisili</td>
+                <td class="py-3 text-t3">Kemarin, 14:00</td>
+                <td class="py-3 text-right flex justify-end gap-2">
+                  <button class="px-2.5 py-1 bg-red-50 text-red-600 rounded-md font-medium hover:bg-red-100">Tolak</button>
+                  <button class="px-2.5 py-1 bg-brand text-white rounded-md font-medium hover:bg-brand-dark">Setujui</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bg-surface border-t border-border px-6 py-3 text-center text-[11px] text-t3">
+      &copy; 2026 Portal Desa Digital. Hak Cipta Dilindungi.
+    </footer>
+  </div>
+
+  <script>function go(page) { window.location.href = page + '.html'; }</script>
+</body>
+</html>
