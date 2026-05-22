@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Profil Saya — Portal Desa Digital</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="./tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght=400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="bg-base font-sans text-t1 flex min-h-screen">
+
+  <aside class="sidebar-fixed w-64 border-r border-border bg-surface flex flex-col justify-between sticky top-0 h-screen">
+    <div>
+      <div class="flex items-center gap-2 px-4 py-4 border-b border-border">
+        <div class="w-7 h-7 rounded-lg bg-brand flex items-center justify-center flex-shrink-0">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><rect x="2" y="8" width="5" height="6" rx="1" fill="white"/><rect x="9" y="5" width="5" height="9" rx="1" fill="white" opacity=".7"/><path d="M1 8L8 3L15 8" stroke="white" stroke-width="1.3" stroke-linecap="round"/></svg>
+        </div>
+        <div class="text-[13px] font-semibold text-t1 leading-tight">Portal Desa<br>Digital</div>
+      </div>
+
+      <nav class="py-3 flex-1">
+        <div class="text-[10px] font-semibold text-t3 px-4 mb-1 tracking-widest">MENU</div>
+        <a class="sb-item" onclick="go('dashboard')"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.2"/><rect x="9" y="2" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.2"/><rect x="2" y="9" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.2"/><rect x="9" y="9" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.2"/></svg>Beranda</a>
+        <a class="sb-item" onclick="go('surat')"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><rect x="3" y="2" width="10" height="12" rx="1.5" stroke="currentColor" stroke-width="1.2"/><line x1="5.5" y1="6" x2="10.5" y2="6" stroke="currentColor" stroke-width="1"/><line x1="5.5" y1="9" x2="9" y2="9" stroke="currentColor" stroke-width="1"/></svg>Permohonan Surat</a>
+        <a class="sb-item" onclick="go('tamu')"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="6" r="3" stroke="currentColor" stroke-width="1.2"/><path d="M3 13c0-2.76 2.24-5 5-5s5 2.24 5 5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>Lapor Tamu</a>
+        <a class="sb-item" onclick="go('lingkungan')"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.2"/><line x1="8" y1="5" x2="8" y2="8.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="8" cy="10.5" r=".8" fill="currentColor"/></svg>Laporan Lingkungan</a>
+        <a class="sb-item" onclick="go('pengumuman')"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M13 11.5c0 .83-.67 1.5-1.5 1.5h-7A1.5 1.5 0 013 11.5v-7C3 3.67 3.67 3 4.5 3H10l3 3v5.5z" stroke="currentColor" stroke-width="1.2"/><line x1="6" y1="9" x2="10" y2="9" stroke="currentColor" stroke-width="1"/></svg>Arsip Pengumuman</a>
+
+        <div class="mx-4 my-3 border-t border-border"></div>
+        <div class="text-[10px] font-semibold text-t3 px-4 mb-1 tracking-widest">AKUN</div>
+
+        <a class="sb-item active" onclick="go('profil')"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="6" r="3" stroke="currentColor" stroke-width="1.2"/><path d="M3 13c0-2.76 2.24-5 5-5s5 2.24 5 5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>Profil Saya</a>
+      </nav>
+    </div>
+    <div class="px-4 py-4 border-t border-border">
+      <div class="flex items-center gap-2">
+        <div class="w-8 h-8 rounded-full bg-brand-light text-brand-dark flex items-center justify-center text-[11px] font-semibold flex-shrink-0">BS</div>
+        <div><div class="text-[13px] font-semibold">Budi Santoso</div><div class="text-[11px] text-t3">Warga · RT 001</div></div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="flex-1 flex flex-col min-h-screen">
+    <header class="h-[52px] bg-surface border-b border-border flex items-center px-6 gap-2 sticky top-0 z-10 text-[13px]">
+      <a class="text-t3 cursor-pointer hover:text-brand transition-colors" onclick="go('dashboard')">Beranda</a>
+      <span class="text-t3">/</span>
+      <strong class="text-t1">Profil Saya</strong>
+    </header>
+
+    <main class="p-6 flex-1 max-w-5xl mx-auto w-full">
+      <div class="grid grid-cols-1 lg:grid-cols-[1fr_280px] gap-6 items-start">
+        <div class="flex flex-col gap-6">
+          <section class="bg-surface border border-border rounded-xl p-6 shadow-sm">
+            <div class="flex flex-col sm:flex-row items-center sm:items-start gap-4 mb-6 text-center sm:text-left">
+              <div class="w-16 h-16 rounded-full bg-brand-light text-brand-dark flex items-center justify-center text-xl font-bold flex-shrink-0 shadow-sm border border-brand/20">BS</div>
+              <div class="mt-1">
+                <h1 class="text-[16px] font-bold text-t1">Budi Santoso</h1>
+                <p class="text-[12px] text-t2 mt-1">Warga · RT 001 / RW 001 · Kelurahan Sukamaju</p>
+                <button class="mt-2 text-[11px] font-semibold text-brand hover:underline">Ganti Foto Profil</button>
+              </div>
+            </div>
+
+            <form onsubmit="event.preventDefault(); alert('Profil berhasil diperbarui!');">
+              <h2 class="text-[13px] font-semibold text-t1 mb-4 border-b border-border pb-2">Data Pribadi yang Dapat Diubah</h2>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                <div>
+                  <label class="block text-[12px] font-semibold text-t1 mb-1.5">Nama lengkap</label>
+                  <input class="w-full h-10 px-3 rounded-lg border border-border text-[13px] focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand" type="text" value="Budi Santoso" required/>
+                </div>
+                <div>
+                  <label class="block text-[12px] font-semibold text-t1 mb-1.5">Alamat Email</label>
+                  <input class="w-full h-10 px-3 rounded-lg border border-border text-[13px] focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand" type="email" value="budi@portaldesa.id"/>
+                </div>
+              </div>
+
+              <div class="mb-6">
+                <label class="block text-[12px] font-semibold text-t1 mb-1.5">Nomor WhatsApp <span class="text-brand font-normal text-[11px] bg-brand-light px-2 py-0.5 rounded-full ml-1">(Digunakan untuk terima notifikasi & pengumuman)</span></label>
+                <input class="w-full h-10 px-3 rounded-lg border border-border text-[13px] focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand" type="tel" value="081233333333" required/>
+              </div>
+
+              <h2 class="text-[13px] font-semibold text-t1 mb-4 border-b border-border pb-2">Data Master (Tidak Dapat Diubah Mandiri)</h2>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-2">
+                <div>
+                  <label class="block text-[12px] font-medium text-t2 mb-1.5">NIK (Sesuai KTP)</label>
+                  <input class="w-full h-10 px-3 rounded-lg border border-border text-[13px] bg-slate-50 text-t2 font-mono cursor-not-allowed" value="3201010101010004" readonly/>
+                </div>
+                <div>
+                  <label class="block text-[12px] font-medium text-t2 mb-1.5">Area Domisili Terdaftar</label>
+                  <input class="w-full h-10 px-3 rounded-lg border border-border text-[13px] bg-slate-50 text-t2 cursor-not-allowed" value="RT 001 / RW 001" readonly/>
+                </div>
+              </div>
+
+              <p class="text-[11px] text-amber-600 bg-amber-50 border border-amber-100 rounded-lg p-2.5 mb-5 mt-3">
+                <strong class="font-semibold">Perhatian:</strong> Untuk mengubah NIK, pindah area RT/RW, atau pembaruan Kartu Keluarga, harap menghubungi pengurus RT atau admin kelurahan dengan membawa berkas asli.
+              </p>
+
+              <div class="flex justify-end gap-3 pt-4 border-t border-border">
+                <button type="button" class="px-5 py-2.5 rounded-xl border border-border text-[13px] font-medium text-t1 hover:bg-base transition-colors" onclick="go('dashboard')">Batal</button>
+                <button type="submit" class="px-5 py-2.5 rounded-xl bg-brand hover:bg-brand-dark text-white text-[13px] font-semibold transition-colors shadow-sm">Simpan Perubahan</button>
+              </div>
+            </form>
+          </section>
+
+          <section class="bg-surface border border-border rounded-xl p-6 shadow-sm">
+            <h2 class="text-[14px] font-semibold text-t1 mb-4 border-b border-border pb-2">Ubah Kata Sandi Akses</h2>
+
+            <form onsubmit="event.preventDefault(); alert('Kata sandi berhasil diperbarui!');" class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+              <div>
+                <label class="block text-[12px] font-semibold text-t1 mb-1.5">Kata Sandi Saat Ini</label>
+                <input class="w-full h-10 px-3 rounded-lg border border-border text-[13px] focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand" type="password" placeholder="••••••••" required/>
+              </div>
+              <div>
+                <label class="block text-[12px] font-semibold text-t1 mb-1.5">Kata Sandi Baru</label>
+                <input class="w-full h-10 px-3 rounded-lg border border-border text-[13px] focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand" type="password" placeholder="Minimal 8 karakter" required minlength="8"/>
+              </div>
+              <div>
+                <label class="block text-[12px] font-semibold text-t1 mb-1.5">Ulangi Sandi Baru</label>
+                <input class="w-full h-10 px-3 rounded-lg border border-border text-[13px] focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand" type="password" placeholder="Ulangi untuk konfirmasi" required/>
+              </div>
+
+              <div class="md:col-span-3 flex justify-end mt-2">
+                <button type="submit" class="px-5 py-2.5 rounded-xl bg-surface border border-brand text-brand hover:bg-brand-light text-[13px] font-semibold transition-colors">
+                  Perbarui Kata Sandi
+                </button>
+              </div>
+            </form>
+          </section>
+
+        </div>
+
+        <div class="flex flex-col gap-6">
+          <aside class="bg-surface border border-border rounded-xl p-5 shadow-sm">
+            <h2 class="text-[13px] font-semibold text-t1 mb-4">Ringkasan Aktivitas Akun</h2>
+
+            <div class="flex flex-col gap-1">
+              <div class="flex justify-between items-center py-2.5 border-b border-border/50">
+                <span class="text-[12px] text-t2">Total surat diajukan</span>
+                <span class="text-[13px] font-bold text-t1">3</span>
+              </div>
+              <div class="flex justify-between items-center py-2.5 border-b border-border/50">
+                <span class="text-[12px] text-t2">Surat disetujui</span>
+                <span class="text-[13px] font-bold text-brand bg-brand-light px-2 py-0.5 rounded-full">1</span>
+              </div>
+              <div class="flex justify-between items-center py-2.5 border-b border-border/50">
+                <span class="text-[12px] text-t2">Laporan tamu</span>
+                <span class="text-[13px] font-bold text-t1">2</span>
+              </div>
+              <div class="flex justify-between items-center py-2.5 border-b border-border/50">
+                <span class="text-[12px] text-t2">Laporan lingkungan</span>
+                <span class="text-[13px] font-bold text-t1">1</span>
+              </div>
+              <div class="flex justify-between items-center py-2.5 mt-1">
+                <span class="text-[12px] text-t2">Terdaftar sejak</span>
+                <span class="text-[12px] font-mono font-medium text-t1 bg-base px-2 py-1 rounded">Jan 2025</span>
+              </div>
+            </div>
+
+            <button class="w-full mt-6 py-2.5 rounded-xl border border-red-200 text-red-600 bg-white hover:bg-red-50 text-[13px] font-bold transition-colors flex items-center justify-center gap-2" onclick="confirmLogout()">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M6 14H3a2 2 0 01-2-2V4a2 2 0 012-2h3M11 11l3-3-3-3M14 8H4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Keluar dari Aplikasi
+            </button>
+          </aside>
+        </div>
+
+      </div>
+    </main>
+
+    <footer class="bg-surface border-t border-border px-6 py-3 text-center text-[11px] text-t3 mt-auto">
+      &copy; 2026 Portal Desa Digital. Hak Cipta Dilindungi.
+    </footer>
+
+  </div>
+
+  <script>
+    function go(page) { window.location.href = page + '.html'; }
+    
+    function confirmLogout() {
+      if(confirm("Apakah Anda yakin ingin keluar dari akun Portal Desa Digital?")) {
+        // Redirect kembali ke halaman login jika disetujui
+        window.location.href = '../login.html';
+      }
+    }
+  </script>
+</body>
+</html>

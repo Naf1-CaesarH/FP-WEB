@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Portal Desa Digital — Admin Kelurahan</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="../assets/style.css">
+ <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../assets/tailwind-config.js"></script>
+</head>
+<body>
+<div class="page active" id="page-pengumuman-buat">
+  <nav class="sidebar">
+    <div class="sb-brand"><div class="sb-mark"><svg width="15" height="15" viewBox="0 0 16 16" fill="none"><rect x="2" y="8" width="5" height="6" rx="1" fill="white"/><rect x="9" y="5" width="5" height="9" rx="1" fill="white" opacity=".7"/><path d="M1 8L8 3L15 8" stroke="white" stroke-width="1.3" stroke-linecap="round"/></svg></div><div><div class="sb-name">Portal Desa<br>Digital</div><div class="sb-role-badge">⭐ ADMIN</div></div></div>
+    <div class="sb-nav">
+      <div class="sb-section">MENU UTAMA</div>
+      <a class="sb-item" onclick="go('dashboard')"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.2"/><rect x="9" y="2" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.2"/><rect x="2" y="9" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.2"/><rect x="9" y="9" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.2"/></svg>Dashboard</a>
+      <a class="sb-item" onclick="go('surat')"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><rect x="3" y="2" width="10" height="12" rx="1.5" stroke="currentColor" stroke-width="1.2"/></svg>Permohonan Surat</a>
+      <a class="sb-item" onclick="go('tamu')"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="6" r="3" stroke="currentColor" stroke-width="1.2"/><path d="M3 13c0-2.76 2.24-5 5-5s5 2.24 5 5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>Laporan Tamu</a>
+      <a class="sb-item" onclick="go('lingkungan')"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.2"/></svg>Laporan Lingkungan</a>
+      <a class="sb-item active" onclick="go('pengumuman')"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M14 2H6a1 1 0 00-1 1v1H3a1 1 0 00-1 1v8a1 1 0 001 1h10a1 1 0 001-1v-1h1a1 1 0 001-1V3a1 1 0 00-1-1z" stroke="currentColor" stroke-width="1.2"/></svg>Pengumuman</a>
+      <div class="sb-section">DATA MASTER</div>
+      <a class="sb-item" onclick="go('warga')"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="6" cy="5" r="2.5" stroke="currentColor" stroke-width="1.2"/><path d="M1.5 13c0-2.49 2.01-4.5 4.5-4.5s4.5 2.01 4.5 4.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>Data Warga</a>
+      <a class="sb-item" onclick="go('petugas')"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="5" r="3" stroke="currentColor" stroke-width="1.2"/><path d="M2 13.5c0-3.04 2.69-5.5 6-5.5s6 2.46 6 5.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>Manajemen Petugas</a>
+      <a class="sb-item" onclick="go('jenis-surat')"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M9 2H4a1 1 0 00-1 1v10a1 1 0 001 1h8a1 1 0 001-1V6L9 2z" stroke="currentColor" stroke-width="1.2"/><path d="M9 2v4h4" stroke="currentColor" stroke-width="1.2"/></svg>Jenis Surat</a>
+      <div class="sb-section">LAPORAN</div>
+      <a class="sb-item" onclick="go('laporan')"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><polyline points="2,12 6,7 9,10 12,5 14,7" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Statistik & Laporan</a>
+      <div class="sb-section">SISTEM</div>
+      <a class="sb-item" onclick="go('pengaturan')"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="2.5" stroke="currentColor" stroke-width="1.2"/><path d="M8 2v1.5M8 12.5V14M2 8h1.5M12.5 8H14" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>Pengaturan Sistem</a>
+    </div>
+    <div class="sb-footer"><div style="display:flex;align-items:center;gap:9px"><div class="sb-avatar">AK</div><div><div class="sb-user-name">Admin Kelurahan</div><div class="sb-user-role">Kelurahan Sukamaju</div></div></div></div>
+  </nav>
+  <div class="main">
+    <div class="topbar"><div class="breadcrumb"><a onclick="go('dashboard')">Dashboard</a><span>/</span><a onclick="go('pengumuman')">Pengumuman</a><span>/</span><strong>Buat Baru</strong></div></div>
+    <div class="content">
+      <div class="grid-form">
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div class="card">
+            <div class="card-title" style="margin-bottom:14px">Isi Pengumuman</div>
+            <div class="field"><label>Judul pengumuman</label><input type="text" placeholder="Contoh: Jadwal Kerja Bakti Minggu Ini"/></div>
+            <div class="field"><label>Isi pengumuman</label><textarea style="height:120px" placeholder="Tulis isi pengumuman di sini. Cantumkan hari, tanggal, waktu, dan lokasi bila ada..."></textarea><div class="field-hint">Teks ini yang akan dikirim ke WhatsApp warga</div></div>
+            <div class="field"><label>Kategori</label>
+              <select><option>Umum</option><option>Kesehatan</option><option>Kebersihan</option><option>Keamanan</option><option>Sosial</option><option>Keuangan</option></select>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title" style="margin-bottom:12px">Target Penerima</div>
+            <div class="target-grid">
+              <div class="target-card selected">
+                <div class="target-check"><svg width="8" height="8" viewBox="0 0 8 8" fill="none"><path d="M1.5 4L3 5.5L6.5 2" stroke="white" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                <div><div class="target-lbl">Semua Warga</div><div class="target-sub">312 warga se-kelurahan</div></div>
+              </div>
+              <div class="target-card"><div class="target-check"></div><div><div class="target-lbl">RW 001</div><div class="target-sub">194 warga</div></div></div>
+              <div class="target-card"><div class="target-check"></div><div><div class="target-lbl">RW 002</div><div class="target-sub">118 warga</div></div></div>
+              <div class="target-card"><div class="target-check"></div><div><div class="target-lbl">Ketua RT/RW saja</div><div class="target-sub">Koordinasi internal</div></div></div>
+              <div class="target-card"><div class="target-check"></div><div><div class="target-lbl">RT 001</div><div class="target-sub">24 warga</div></div></div>
+              <div class="target-card"><div class="target-check"></div><div><div class="target-lbl">RT 002</div><div class="target-sub">19 warga</div></div></div>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px">
+            <button class="btn-outline" onclick="go('pengumuman')">Batal</button>
+            <button class="btn-outline">Simpan Draft</button>
+            <button class="btn-primary" onclick="go('pengumuman')">
+              <svg width="13" height="13" viewBox="0 0 14 14" fill="none"><rect width="14" height="14" rx="3.5" fill="#25D366"/><path d="M7 1.5a5.5 5.5 0 00-4.68 8.38L2 12.5l2.7-.79A5.5 5.5 0 107 1.5z" fill="white"/></svg>
+              Kirim & Publikasikan
+            </button>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div class="card">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+              <div style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600"><div style="width:26px;height:26px;border-radius:6px;background:#25D366;display:flex;align-items:center;justify-content:center"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1a6 6 0 00-5.1 9.18L1 13l2.9-.85A6 6 0 107 1z" fill="white"/></svg></div>Kirim via WhatsApp</div>
+              <div class="toggle"><div class="toggle-dot"></div></div>
+            </div>
+            <p style="font-size:12px;color:var(--text2);line-height:1.5;margin-bottom:12px">Pengumuman akan dikirim otomatis ke nomor WhatsApp warga setelah dipublikasikan.</p>
+            <div class="wa-preview">
+              <div class="wa-preview-lbl">Preview pesan WA</div>
+              <div class="wa-bubble">
+                <div class="wa-bubble-name">Kelurahan Sukamaju</div>
+                <div class="wa-bubble-text">📢 <strong>Pengumuman Kelurahan</strong><br><br>Judul pengumuman akan muncul di sini.<br><br>Isi pengumuman yang ditulis akan tampil di sini secara otomatis.<br><br>— Admin Kelurahan Sukamaju</div>
+                <div class="wa-bubble-time">Baru saja ✓✓</div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title" style="margin-bottom:10px">Ringkasan Pengiriman</div>
+            <div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border)"><span style="font-size:12px;color:var(--text2)">Target penerima</span><span style="font-size:12px;font-weight:600">Semua Warga</span></div>
+            <div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border)"><span style="font-size:12px;color:var(--text2)">Jumlah penerima</span><span style="font-size:12px;font-weight:600">312 warga</span></div>
+            <div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border)"><span style="font-size:12px;color:var(--text2)">Kirim via WA</span><span style="font-size:12px;font-weight:600;color:var(--green)">✓ Aktif</span></div>
+            <div style="display:flex;justify-content:space-between;padding:7px 0"><span style="font-size:12px;color:var(--text2)">Tersimpan di arsip</span><span style="font-size:12px;font-weight:600;color:var(--green)">✓ Ya</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+function go(page) { window.location.href = page + '.html'; }
+</script>
+</body>
+</html>

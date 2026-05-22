@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lapor Tamu Menginap — Portal Desa Digital</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="./tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght=400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="bg-base font-sans text-t1 flex min-h-screen">
+
+  <aside class="sidebar-fixed w-64 border-r border-border bg-surface flex flex-col justify-between sticky top-0 h-screen">
+    <div>
+      <div class="flex items-center gap-2 px-4 py-4 border-b border-border">
+        <div class="w-7 h-7 rounded-lg bg-brand flex items-center justify-center flex-shrink-0">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><rect x="2" y="8" width="5" height="6" rx="1" fill="white"/><rect x="9" y="5" width="5" height="9" rx="1" fill="white" opacity=".7"/><path d="M1 8L8 3L15 8" stroke="white" stroke-width="1.3" stroke-linecap="round"/></svg>
+        </div>
+        <div class="text-[13px] font-semibold text-t1 leading-tight">Portal Desa<br>Digital</div>
+      </div>
+      
+      <nav class="py-3 flex-1">
+        <div class="text-[10px] font-semibold text-t3 px-4 mb-1 tracking-widest">MENU</div>
+        <a class="sb-item" onclick="go('dashboard')"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.2"/><rect x="9" y="2" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.2"/><rect x="2" y="9" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.2"/><rect x="9" y="9" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.2"/></svg>Beranda</a>
+        <a class="sb-item" onclick="go('surat')"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><rect x="3" y="2" width="10" height="12" rx="1.5" stroke="currentColor" stroke-width="1.2"/><line x1="5.5" y1="6" x2="10.5" y2="6" stroke="currentColor" stroke-width="1"/><line x1="5.5" y1="9" x2="9" y2="9" stroke="currentColor" stroke-width="1"/></svg>Permohonan Surat</a>
+        
+        <a class="sb-item active" onclick="go('tamu')"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="6" r="3" stroke="currentColor" stroke-width="1.2"/><path d="M3 13c0-2.76 2.24-5 5-5s5 2.24 5 5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>Lapor Tamu</a>
+        
+        <a class="sb-item" onclick="go('lingkungan')"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.2"/><line x1="8" y1="5" x2="8" y2="8.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="8" cy="10.5" r=".8" fill="currentColor"/></svg>Laporan Lingkungan</a>
+        <a class="sb-item" onclick="go('pengumuman')"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M13 11.5c0 .83-.67 1.5-1.5 1.5h-7A1.5 1.5 0 013 11.5v-7C3 3.67 3.67 3 4.5 3H10l3 3v5.5z" stroke="currentColor" stroke-width="1.2"/><line x1="6" y1="9" x2="10" y2="9" stroke="currentColor" stroke-width="1"/></svg>Arsip Pengumuman</a>
+        
+        <div class="mx-4 my-3 border-t border-border"></div>
+        <div class="text-[10px] font-semibold text-t3 px-4 mb-1 tracking-widest">AKUN</div>
+        <a class="sb-item" onclick="go('profil')"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="6" r="3" stroke="currentColor" stroke-width="1.2"/><path d="M3 13c0-2.76 2.24-5 5-5s5 2.24 5 5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>Profil Saya</a>
+      </nav>
+    </div>
+    <div class="px-4 py-4 border-t border-border">
+      <div class="flex items-center gap-2">
+        <div class="w-8 h-8 rounded-full bg-brand-light text-brand-dark flex items-center justify-center text-[11px] font-semibold flex-shrink-0">BS</div>
+        <div><div class="text-[13px] font-semibold">Budi Santoso</div><div class="text-[11px] text-t3">Warga · RT 001</div></div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="flex-1 flex flex-col min-h-screen">
+    
+    <header class="h-[52px] bg-surface border-b border-border flex items-center px-6 gap-2 sticky top-0 z-10 text-[13px]">
+      <a class="text-t3 cursor-pointer hover:text-brand" onclick="go('dashboard')">Beranda</a>
+      <span class="text-t3">/</span>
+      <strong class="text-t1">Lapor Tamu Menginap</strong>
+    </header>
+
+    <main class="p-6 flex flex-col gap-6 flex-1 max-w-4xl">
+      
+      <div class="flex items-center justify-between relative w-full sm:w-3/4 mx-auto mb-2">
+        <div class="absolute left-0 top-1/2 -translate-y-1/2 w-full h-[2px] bg-border z-0"></div>
+        
+        <div class="flex flex-col items-center gap-2 relative z-10">
+          <div class="w-7 h-7 rounded-full bg-brand text-white flex items-center justify-center text-[12px] font-bold ring-4 ring-base">
+            <svg width="10" height="10" viewBox="0 0 9 9" fill="none"><path d="M2 4.5l2 2L7 2.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <span class="text-[11px] font-semibold text-brand">Data Tamu</span>
+        </div>
+        
+        <div class="flex flex-col items-center gap-2 relative z-10">
+          <div class="w-7 h-7 rounded-full bg-brand text-white flex items-center justify-center text-[12px] font-bold ring-4 ring-base">2</div>
+          <span class="text-[11px] font-semibold text-brand">Jadwal & Tujuan</span>
+        </div>
+        
+        <div class="flex flex-col items-center gap-2 relative z-10">
+          <div class="w-7 h-7 rounded-full bg-surface border-2 border-border text-t3 flex items-center justify-center text-[12px] font-bold ring-4 ring-base">3</div>
+          <span class="text-[11px] font-medium text-t3">Konfirmasi</span>
+        </div>
+      </div>
+
+      <section class="bg-surface border border-border rounded-xl p-6 shadow-sm">
+        
+        <div class="mb-6">
+          <h2 class="text-[13px] font-semibold text-t1 mb-3">Data Pemilik Rumah</h2>
+          <div class="flex items-center gap-3 bg-base border border-border/50 rounded-xl p-4">
+            <div class="w-10 h-10 rounded-full bg-brand-light text-brand-dark flex items-center justify-center text-[13px] font-bold flex-shrink-0">BS</div>
+            <div>
+              <div class="text-[14px] font-semibold text-t1">Budi Santoso</div>
+              <div class="text-[12px] text-t2 mt-0.5">RT 001 / RW 001 · Kelurahan Sukamaju</div>
+            </div>
+          </div>
+        </div>
+
+        <form onsubmit="event.preventDefault(); go('dashboard');">
+          
+          <fieldset class="mb-6 border-t border-border pt-4">
+            <legend class="text-[11px] font-semibold text-t3 tracking-wider uppercase px-2 bg-surface -ml-2 mb-2">Informasi Tamu</legend>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-[12px] font-semibold text-t1 mb-1.5">Nama lengkap tamu <span class="text-red-500">*</span></label>
+                <input required class="w-full h-10 px-3 rounded-lg border border-border text-[13px] focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand" type="text" placeholder="Masukkan nama sesuai KTP"/>
+              </div>
+              <div>
+                <label class="block text-[12px] font-semibold text-t1 mb-1.5">NIK tamu <span class="text-red-500">*</span></label>
+                <input required class="w-full h-10 px-3 rounded-lg border border-border text-[13px] font-mono focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand" type="text" placeholder="16 digit NIK" pattern="[0-9]{16}" title="Masukkan 16 digit angka NIK"/>
+              </div>
+              <div>
+                <label class="block text-[12px] font-semibold text-t1 mb-1.5">Asal kota / daerah</label>
+                <input class="w-full h-10 px-3 rounded-lg border border-border text-[13px] focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand" type="text" placeholder="Contoh: Bandung, Jawa Barat"/>
+              </div>
+              <div>
+                <label class="block text-[12px] font-semibold text-t1 mb-1.5">Hubungan dengan warga</label>
+                <select class="w-full h-10 px-3 rounded-lg border border-border text-[13px] focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand bg-surface">
+                  <option value="" disabled selected>Pilih hubungan...</option>
+                  <option value="Keluarga">Keluarga</option>
+                  <option value="Teman">Teman</option>
+                  <option value="Rekan kerja">Rekan kerja</option>
+                  <option value="Lainnya">Lainnya</option>
+                </select>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="mb-6 border-t border-border pt-4">
+            <legend class="text-[11px] font-semibold text-t3 tracking-wider uppercase px-2 bg-surface -ml-2 mb-2">Jadwal Menginap</legend>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+              <div>
+                <label class="block text-[12px] font-semibold text-t1 mb-1.5">Tanggal mulai menginap <span class="text-red-500">*</span></label>
+                <input required class="w-full h-10 px-3 rounded-lg border border-border text-[13px] focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand text-t2" type="date"/>
+              </div>
+              <div>
+                <label class="block text-[12px] font-semibold text-t1 mb-1.5">Tanggal selesai (perkiraan) <span class="text-red-500">*</span></label>
+                <input required class="w-full h-10 px-3 rounded-lg border border-border text-[13px] focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand text-t2" type="date"/>
+              </div>
+            </div>
+            <div>
+              <label class="block text-[12px] font-semibold text-t1 mb-1.5">Keperluan / Tujuan Kedatangan</label>
+              <textarea class="w-full h-20 px-3 py-2 rounded-lg border border-border text-[13px] focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand resize-none" placeholder="Contoh: Silaturahmi keluarga selama hari raya..."></textarea>
+            </div>
+          </fieldset>
+
+          <div class="flex gap-3 items-start bg-amber-50 border border-amber-200 rounded-xl p-4 mb-6">
+            <svg width="18" height="18" viewBox="0 0 16 16" fill="none" class="flex-shrink-0 mt-0.5"><circle cx="8" cy="8" r="6.5" stroke="#D97706" stroke-width="1.2"/><line x1="8" y1="6" x2="8" y2="10" stroke="#D97706" stroke-width="1.2" stroke-linecap="round"/><circle cx="8" cy="12" r=".8" fill="#D97706"/></svg>
+            <p class="text-[12px] text-amber-800 leading-relaxed">Laporan tamu akan otomatis masuk ke antrean persetujuan RT 001. Harap melaporkan kedatangan tamu minimal <strong>1x24 jam (1 hari)</strong> sebelum tamu tiba demi kenyamanan lingkungan.</p>
+          </div>
+
+          <div class="flex justify-end gap-3 pt-4 border-t border-border">
+            <button type="button" class="px-5 py-2.5 rounded-xl border border-border text-[13px] font-medium text-t1 hover:bg-base transition-colors" onclick="go('dashboard')">Batal</button>
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-brand hover:bg-brand-dark text-white text-[13px] font-semibold transition-colors shadow-sm">Lanjut ke Konfirmasi →</button>
+          </div>
+        </form>
+
+      </section>
+    </main>
+
+    <footer class="bg-surface border-t border-border px-6 py-3 text-center text-[11px] text-t3 mt-auto">
+      &copy; 2026 Portal Desa Digital. Hak Cipta Dilindungi.
+    </footer>
+
+  </div>
+
+  <script>function go(page) { window.location.href = page + '.html'; }</script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pemantauan Tamu Menginap — Panel RT</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../assets/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="bg-base font-sans text-t1 flex min-h-screen">
+
+  <aside class="sidebar-fixed w-64 border-r border-border bg-surface flex flex-col justify-between sticky top-0 h-screen">
+    <div>
+      <div class="flex items-center gap-2 px-4 py-4 border-b border-border">
+        <div class="w-7 h-7 rounded-lg bg-brand flex items-center justify-center flex-shrink-0">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><rect x="2" y="8" width="5" height="6" rx="1" fill="white"/><rect x="9" y="5" width="5" height="9" rx="1" fill="white" opacity=".7"/><path d="M1 8L8 3L15 8" stroke="white" stroke-width="1.3" stroke-linecap="round"/></svg>
+        </div>
+        <div class="text-[13px] font-semibold text-t1 leading-tight">Portal Desa<br>Digital</div>
+      </div>
+      
+      <nav class="py-3 flex-1">
+        <div class="text-[10px] font-semibold text-t3 px-4 mb-1 tracking-widest">PANEL RT/RW</div>
+        <a class="sb-item" onclick="go('dashboard-rt')"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.2"/><rect x="9" y="2" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.2"/><rect x="2" y="9" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.2"/><rect x="9" y="9" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.2"/></svg>Beranda RT</a>
+        
+        <a class="sb-item flex justify-between items-center pr-4" onclick="go('validasi-surat')">
+          <div class="flex items-center gap-3">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><rect x="3" y="2" width="10" height="12" rx="1.5" stroke="currentColor" stroke-width="1.2"/><path d="M6 8.5l1.5 1.5L11 6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+            Persetujuan Surat
+          </div>
+          <span class="bg-surface border border-border text-t2 text-[10px] font-bold px-1.5 py-0.5 rounded-md">3</span>
+        </a>
+        
+        <a class="sb-item active flex justify-between items-center pr-4" onclick="go('pantau-tamu')">
+          <div class="flex items-center gap-3">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="6" r="3" stroke="currentColor" stroke-width="1.2"/><path d="M3 13c0-2.76 2.24-5 5-5s5 2.24 5 5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+            Data Tamu
+          </div>
+          <span class="bg-red-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-md">2</span>
+        </a>
+        
+        <a class="sb-item flex justify-between items-center pr-4" onclick="go('aduan-warga')">
+          <div class="flex items-center gap-3">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.2"/><circle cx="8" cy="10.5" r=".8" fill="currentColor"/></svg>
+            Laporan Lingkungan
+          </div>
+          <span class="bg-surface border border-border text-t2 text-[10px] font-bold px-1.5 py-0.5 rounded-md">1</span>
+        </a>
+
+        <a class="sb-item" onclick="go('pengumuman')">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M13 11.5c0 .83-.67 1.5-1.5 1.5h-7A1.5 1.5 0 013 11.5v-7C3 3.67 3.67 3 4.5 3H10l3 3v5.5z" stroke="currentColor" stroke-width="1.2"/><line x1="6" y1="9" x2="10" y2="9" stroke="currentColor" stroke-width="1"/></svg>
+          Pengumuman
+        </a>
+        
+        <div class="mx-4 my-3 border-t border-border"></div>
+        <div class="text-[10px] font-semibold text-t3 px-4 mb-1 tracking-widest">INFORMASI</div>
+        <a class="sb-item" onclick="go('warga-data')"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M4 14V3h8v11" stroke="currentColor" stroke-width="1.2"/></svg>Data Warga RT</a>
+      </nav>
+    </div>
+
+    <div class="px-4 py-4 border-t border-border">
+      <div class="flex items-center gap-2">
+        <div class="w-8 h-8 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center text-[11px] font-semibold flex-shrink-0">AM</div>
+        <div>
+          <div class="text-[13px] font-semibold text-t1">Agus Mulyadi</div>
+          <div class="text-[11px] text-t3">Ketua RT 001 / RW 002</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="flex-1 flex flex-col min-h-screen">
+    <header class="h-[52px] bg-surface border-b border-border flex items-center px-6 gap-2 sticky top-0 z-10 text-[13px]">
+      <a class="text-t3 cursor-pointer hover:text-brand transition-colors" onclick="go('dashboard-rt')">Beranda RT</a>
+      <span class="text-t3">/</span>
+      <strong class="text-t1">Laporan Tamu Menginap</strong>
+    </header>
+
+    <main class="p-6 flex flex-col gap-4 flex-1 max-w-5xl w-full mx-auto">
+      <div>
+        <h1 class="text-[16px] font-bold text-t1">Daftar Tamu Terlaporkan</h1>
+        <p class="text-[12px] text-t3 mt-0.5">Pantau data warga asing atau luar daerah yang menginap 1x24 jam.</p>
+      </div>
+
+      <div class="bg-surface border border-border rounded-xl overflow-x-auto shadow-sm">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-base border-b border-border text-[11px] text-t3 uppercase tracking-wider">
+              <th class="py-3 px-4 font-semibold">Nama Tamu</th>
+              <th class="py-3 px-4 font-semibold">Tuan Rumah (Warga)</th>
+              <th class="py-3 px-4 font-semibold">Asal Daerah</th>
+              <th class="py-3 px-4 font-semibold">Durasi Menginap</th>
+              <th class="py-3 px-4 font-semibold">Status</th>
+              <th class="py-3 px-4 font-semibold text-right">Aksi</th>
+            </tr>
+          </thead>
+          <tbody class="text-[13px]">
+            <tr class="border-b border-border hover:bg-base/50 transition-colors">
+              <td class="py-3 px-4">
+                <div class="font-semibold text-t1">Rizky Maulana</div>
+                <div class="text-[11px] text-t3 font-mono mt-0.5">320412XXXXXXXXXX</div>
+              </td>
+              <td class="py-3 px-4 text-t1 font-medium">Budi Santoso <span class="text-[11px] text-t3 font-normal">(Teman)</span></td>
+              <td class="py-3 px-4 text-t2">Bandung, Jawa Barat</td>
+              <td class="py-3 px-4 text-t2">
+                <div class="font-medium">28 Apr – 30 Apr 2025</div>
+                <div class="text-[11px] text-brand font-semibold mt-0.5">(2 Malam)</div>
+              </td>
+              <td class="py-3 px-4"><span class="bg-amber-100 text-amber-800 text-[11px] font-medium px-2 py-0.5 rounded-full border border-amber-200">Menunggu</span></td>
+              <td class="py-3 px-4 text-right">
+                <button class="px-2.5 py-1 bg-brand text-white rounded-lg font-semibold text-[12px] hover:bg-brand-dark transition-colors shadow-sm" onclick="alert('Laporan kedatangan Rizky Maulana telah diketahui oleh RT.')">Konfirmasi</button>
+              </td>
+            </tr>
+            <tr class="hover:bg-base/50 transition-colors">
+              <td class="py-3 px-4">
+                <div class="font-semibold text-t1">Suryadi</div>
+                <div class="text-[11px] text-t3 font-mono mt-0.5">320215XXXXXXXXXX</div>
+              </td>
+              <td class="py-3 px-4 text-t1 font-medium">Siti Aminah <span class="text-[11px] text-t3 font-normal">(Keluarga)</span></td>
+              <td class="py-3 px-4 text-t2">Sleman, Yogyakarta</td>
+              <td class="py-3 px-4 text-t2">
+                <div class="font-medium">20 Apr – 27 Apr 2025</div>
+                <div class="text-[11px] text-t3 mt-0.5">(Selesai Menginap)</div>
+              </td>
+              <td class="py-3 px-4"><span class="bg-green-100 text-green-800 text-[11px] font-medium px-2 py-0.5 rounded-full border border-green-200">Aktif</span></td>
+              <td class="py-3 px-4 text-right">
+                <span class="text-[12px] text-t3 italic">Telah Diketahui</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+
+    <footer class="bg-surface border-t border-border px-6 py-3 text-center text-[11px] text-t3 mt-auto">
+      &copy; 2026 Portal Desa Digital. Hak Cipta Dilindungi.
+    </footer>
+  </div>
+
+  <script>function go(page) { window.location.href = page + '.html'; }</script>
+</body>
+</html>
